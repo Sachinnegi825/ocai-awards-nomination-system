@@ -1,0 +1,189 @@
+{
+  "info": {
+    "_postman_id": "a7f2c8d1-2026-4b9a-9e01-ocai-awards-2026",
+    "name": "OCAI Awards 2026 API",
+    "description": "Postman collection for OCAI Awards 2026 Nomination & Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "awardId", "value": "" },
+    { "key": "nominationId", "value": "" },
+    { "key": "userId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Nair\",\n  \"email\": \"priya.nair@example.com\",\n  \"password\": \"User@2026\",\n  \"mobile\": \"+91-9876543210\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.sharma@example.com\",\n  \"password\": \"User@2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@ocaiawards.org\",\n  \"password\": \"Admin@2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Awards (Public)",
+      "item": [
+        {
+          "name": "List Active Awards",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/awards?page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nominations (Customer)",
+      "item": [
+        {
+          "name": "Submit Nomination",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/nominations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"awardId\": \"{{awardId}}\",\n  \"nominationType\": \"self\",\n  \"nomineeName\": \"Priya Nair\",\n  \"ageGroup\": \"18-25\",\n  \"mobile\": \"+91-9876543210\",\n  \"email\": \"priya.nair@example.com\",\n  \"socialMediaUrl\": \"https://linkedin.com/in/priya-nair\",\n  \"biography\": \"Built community-driven accessibility tools for regional language learners.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get My Nominations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/nominations/me?page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "List All Nominations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/nominations?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Update Nomination Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": "{{baseUrl}}/admin/nominations/{{nominationId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Accepted\",\n  \"adminRemarks\": \"Approved after jury verification.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Award Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": "{{baseUrl}}/admin/awards",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"AI for Good Distinction\",\n  \"categoryGroup\": \"Technology & Innovation\",\n  \"description\": \"Recognizing ethical AI projects serving public good.\",\n  \"eligibilityCriteria\": [\"Open-source preferred\", \"Ages 18+\"],\n  \"eligibleAgeGroups\": [\"18-25\", \"26-40\", \"41+\"],\n  \"isActive\": true,\n  \"displayOrder\": 8\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Award Category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": "{{baseUrl}}/admin/awards/{{awardId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "List Registered Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get User Details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users/{{userId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
